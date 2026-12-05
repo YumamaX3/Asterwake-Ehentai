@@ -66,6 +66,33 @@ node ehentai-collector.mjs --dump 100
 ### `f_cats` hide-mask
 `Misc=1 Doujinshi=2 Manga=4 ArtistCG=8 GameCG=16 ImageSet=32 Cosplay=64 AsianPorn=128 NonH=256 Western=512`. Full mask = **1023**. `1017` (=1023−6) → **only Doujinshi+Manga** (the default). It's a HIDE-mask — bits set are categories *excluded*.
 
+## 🏗️ Architecture
+
+Aligned with the Asterwake fleet (v1.1) — library/CLI split + canonical path resolution.
+
+```
+src/
+└── collector.mjs         # library — every function exported
+    ├── proxy ladder      #   fleet failover (:1080 → :1081 → :11080)
+    ├── CAT_BITS / hideMask / CATS_DOUJIN_MANGA   # f_cats hide-mask math
+    ├── openDb()          #   SQLite (WAL) + FTS5 search index
+    ├── gdata() / gtoken()#   Lane 1: official API (≤25/batch)
+    ├── buildSearchUrl() / parseSearchPage()      # Lane 2: HTML search
+    ├── searchOnce() / deepSearch()               # gid-cursor pagination
+    └── stats() / main()  #   reporting + CLI orchestration
+src/core/paths.js         # ★ canonical ROOT/dir resolution (walks to package.json)
+bin/ehentai.mjs           # thin CLI shell — imports main() from the library
+tests/smoke.test.mjs      # 9 tests — hide-mask math, parsing, cursor selection
+data/ehentai.db           # archive (gitignored)
+```
+
+### Path resolution rule
+Any module needing the repo root imports from `src/core/paths.js`:
+```js
+import { ROOT, PATH, DIR, atRoot } from './core/paths.js';
+const dbPath = PATH.db;   // <root>/data/ehentai.db
+```
+
 ## 🗄️ Schema
 
 ```
