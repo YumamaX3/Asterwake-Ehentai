@@ -3,7 +3,7 @@
 // No network, no DB writes to the real archive (uses :memory:).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CAT_BITS, hideMask, parseSearchPage, buildSearchUrl, CATS_DOUJIN_MANGA } from '../ehentai-collector.mjs';
+import { CAT_BITS, hideMask, parseSearchPage, buildSearchUrl, CATS_DOUJIN_MANGA } from '../src/collector.mjs';
 
 test('CAT_BITS sums to the full 1023 mask', () => {
   const total = Object.values(CAT_BITS).reduce((a, b) => a + b, 0);

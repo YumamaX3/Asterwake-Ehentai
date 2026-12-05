@@ -9,12 +9,11 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';
+import { PATH, DIR } from './core/paths.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.join(__dirname, 'data');
-const DB_PATH = path.join(DATA_DIR, 'ehentai.db');
+const DATA_DIR = DIR.data;
+const DB_PATH = PATH.db;
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
 // ─── Proxy ladder ───────────────────────────────────────────────────────────
@@ -350,7 +349,3 @@ notes:
   All fetches ride the fleet proxy ladder (direct is censored).`);
   db.close(); return 0;
 }
-
-// ESM entry
-const isMain = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
-if (isMain) main(process.argv).catch(e => { console.error(e); process.exit(1); });
