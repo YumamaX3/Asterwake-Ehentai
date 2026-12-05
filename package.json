@@ -1,0 +1,29 @@
+{
+  "name": "asterwake-ehentai",
+  "version": "1.0.0",
+  "description": "⚓ Asterwake-Ehentai — gallery harvester for e-hentai.org. Official gdata/gtoken API (≤25/batch) + HTML search lane (gid-cursor pagination, f_cats hide-mask). Covers, tags, torrents, update-chains, franchise search. Zero-auth, proxy-ladder, SQLite+FTS5.",
+  "type": "module",
+  "main": "ehentai-collector.mjs",
+  "scripts": {
+    "start": "node ehentai-collector.mjs --resume",
+    "stats": "node ehentai-collector.mjs --stats",
+    "test": "node --test tests/smoke.test.mjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.3"
+  },
+  "keywords": [
+    "asterwake",
+    "ehentai",
+    "e-hentai",
+    "doujinshi",
+    "manga",
+    "gdata",
+    "gallery",
+    "harvester",
+    "scraper",
+    "sqlite",
+    "proxy-ladder"
+  ],
+  "license": "MIT"
+}
